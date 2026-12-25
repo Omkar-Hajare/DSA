@@ -10,51 +10,34 @@
  * };
  */
 class Solution {
+private:
+
+    int height(TreeNode* root) {
+        if (root == nullptr) {
+            return 0;
+        }
+ 
+        return 1 + max(
+            height(root->left),
+            height(root->right)
+        );
+    }
+ 
 public:
     bool isBalanced(TreeNode* root) {
         if (root == nullptr) {
             return true;
         }
  
-        stack<pair<TreeNode*, bool>> nodesStack;
-        nodesStack.push({root, false});
+        int leftHeight = height(root->left);
+        int rightHeight = height(root->right);
  
-        unordered_map<TreeNode*, int> heightMap;
- 
-        while (!nodesStack.empty()) {
-            auto [node, visited] = nodesStack.top();
-            nodesStack.pop();
- 
-            if (!visited) {
-                nodesStack.push({node, true});
- 
-                if (node->right != nullptr) {
-                    nodesStack.push({node->right, false});
-                }
- 
-                if (node->left != nullptr) {
-                    nodesStack.push({node->left, false});
-                }
-            } else {
-                
-                int leftHeight = node->left
-                    ? heightMap[node->left]
-                    : 0;
- 
-                int rightHeight = node->right
-                    ? heightMap[node->right]
-                    : 0;
- 
-                if (abs(leftHeight - rightHeight) > 1) {
-                    return false;
-                }
- 
-                heightMap[node] =
-                    1 + max(leftHeight, rightHeight);
-            }
+        if (abs(leftHeight - rightHeight) > 1) {
+            return false;
         }
  
-        return true;
-        
+
+        return isBalanced(root->left) &&
+               isBalanced(root->right);
     }
 };
