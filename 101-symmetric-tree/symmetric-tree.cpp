@@ -12,7 +12,7 @@
 class Solution {
 public:
     bool isSymmetric(TreeNode* root) {
-       if (root == nullptr) {
+        if (root == nullptr) {
             return true;
         }
  
@@ -26,7 +26,6 @@ public:
             if (leftNode == nullptr && rightNode == nullptr) {
                 continue;
             }
- 
 
             if (leftNode == nullptr || rightNode == nullptr) {
                 return false;
@@ -35,7 +34,6 @@ public:
             if (leftNode->val != rightNode->val) {
                 return false;
             }
- 
 
             nodesStack.push({
                 leftNode->right,
@@ -48,6 +46,6 @@ public:
             });
         }
  
-        return true; 
+        return true;
     }
 };
